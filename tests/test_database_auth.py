@@ -1,5 +1,5 @@
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import jwt
 import pytest
@@ -74,7 +74,7 @@ def test_auth(client):
         ).status_code
         == 401
     )
-    now = int(datetime.now(timezone.utc).timestamp())
+    now = int(datetime.now(UTC).timestamp())
     key = settings().jwt_secret.get_secret_value()
     for secret, expiry in [(key, now - 30), (secrets.token_hex(32), now + 300)]:
         token = jwt.encode(

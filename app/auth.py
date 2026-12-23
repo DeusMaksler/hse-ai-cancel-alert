@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 import jwt
@@ -84,7 +84,7 @@ def login(data: Credentials, db: DB) -> Token:
         raise unauthorized() from None
     if not user or not user.is_active:
         raise unauthorized()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     token = jwt.encode(
         {
             "sub": str(user.id),

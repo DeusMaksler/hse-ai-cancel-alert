@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from pydantic import (
@@ -68,7 +68,7 @@ class HistoryItem(BaseModel):
     @classmethod
     def utc(cls, value: datetime):
         # SQLite returns naive UTC timestamps.
-        return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+        return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
 class HistoryPage(BaseModel):
