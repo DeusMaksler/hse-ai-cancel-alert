@@ -1,0 +1,36 @@
+{
+  "name": "cancel-alert-random-forest",
+  "version": "1.0.0",
+  "training_date": "2026-12-23T22:55:53",
+  "features": [
+    "hotel",
+    "meal",
+    "country",
+    "market_segment",
+    "distribution_channel",
+    "reserved_room_type",
+    "agent",
+    "customer_type",
+    "lead_time",
+    "adults",
+    "children",
+    "babies",
+    "is_repeated_guest",
+    "previous_cancellations",
+    "previous_bookings_not_canceled",
+    "adr",
+    "total_of_special_requests",
+    "has_company",
+    "arrival_month",
+    "arrival_dow",
+    "total_nights",
+    "was_in_waiting_list"
+  ],
+  "validation_metrics": {
+    "roc_auc": 0.8511772617919298,
+    "pr_auc": 0.8004166099489795
+  },
+  "training_rows": 119208,
+  "model_file_size_bytes": 8082299,
+  "model_path": "model.joblib"
+}
