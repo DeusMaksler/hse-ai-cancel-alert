@@ -12,16 +12,21 @@ router = APIRouter(
 )
 
 
-def save_prediction(
-    db: Session, user: User, booking: BaseModel, forecast: Forecast
-) -> HistoryItem:
-    """Persist a validated booking and a server-generated forecast in one transaction."""
-    row = Prediction(
+def build_prediction(user: User, booking: BaseModel, forecast: Forecast) -> Prediction:
+
+    return Prediction(
         user_id=user.id,
         input_data=booking.model_dump(mode="json"),
         risk_level=forecast.risk_level,
         **forecast.model_dump(mode="json"),
     )
+
+
+def save_prediction(
+    db: Session, user: User, booking: BaseModel, forecast: Forecast
+) -> HistoryItem:
+    """Commit a validated booking and server-generated forecast together."""
+    row = build_prediction(user, booking, forecast)
     db.add(row)
     try:
         db.flush()
