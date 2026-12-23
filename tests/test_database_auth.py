@@ -148,3 +148,68 @@ def test_thresholds(probability, expected):
         thresholds={"medium": 0.3, "high": 0.7},
     )
     assert result.risk_level == expected
+
+
+def test_demo_isolation(client):
+    from scripts.seed_demo import seed_demo
+
+    password = seed_demo("demo_test")
+    assert password
+    assert seed_demo("demo_test") is None
+    data = {"username": "demo_test", "password": password}
+    token = client.post("/auth/login", json=data).json()["access_token"]
+    rows = client.get("/history", headers={"Authorization": "Bearer " + token}).json()[
+        "items"
+    ]
+    assert [row["risk_level"] for row in rows] == ["high", "medium", "low"]
+    assert all(row["model_version"] == "demo-synthetic-v1" for row in rows)
+
+
+def test_failed_save_rolls_back(client):
+    from pydantic import ValidationError
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.models import Prediction, User
+
+    class InvalidBooking(BaseModel):
+        nested: Booking
+
+    headers = signup(client, "rollback_user")
+    with Session(get_engine()) as db:
+        user = db.scalar(select(User).where(User.username == "rollback_user"))
+        forecast = Forecast(
+            cancel_probability=0.25,
+            model_version="demo",
+            thresholds={"medium": 0.3, "high": 0.7},
+        )
+        with pytest.raises(ValidationError):
+            save_prediction(
+                db, user, InvalidBooking(nested=Booking(lead_time=7)), forecast
+            )
+        assert (
+            db.scalar(select(Prediction).where(Prediction.user_id == user.id)) is None
+        )
+        save_prediction(db, user, Booking(lead_time=12), forecast)
+    assert client.get("/history", headers=headers).json()["total"] == 1
+
+
+def test_inactive_user(client):
+    from sqlalchemy import select
+    from sqlalchemy.orm import Session
+
+    from app.models import User
+
+    headers = signup(client, "disabled_user")
+    with Session(get_engine()) as db:
+        user = db.scalar(select(User).where(User.username == "disabled_user"))
+        user.is_active = False
+        db.commit()
+    assert client.get("/history", headers=headers).status_code == 401
+    assert (
+        client.post(
+            "/auth/login",
+            json={"username": "disabled_user", "password": "test-pass-123"},
+        ).status_code
+        == 401
+    )

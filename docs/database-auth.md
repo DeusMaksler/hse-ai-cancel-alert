@@ -8,15 +8,30 @@
 python -m pip install -r requirements-db-test.txt
 $env:JWT_SECRET = python -c "import secrets; print(secrets.token_hex(32))"
 python -m alembic upgrade head
+python -m scripts.seed_demo
 python -m uvicorn app.main:app
 ```
 
 Откройте http://127.0.0.1:8000/docs. По умолчанию SQLite сохраняет данные в cancel.db.
-Для PostgreSQL задайте DATABASE_URL в формате
-`postgresql+psycopg://user:password@host:5432/cancel_alert` до запуска миграций.
-База должна существовать. Для постоянных настроек скопируйте .env.example в .env
-и укажите случайный JWT_SECRET. При смене ключа старые токены перестают действовать.
+Для постоянных настроек скопируйте .env.example в .env и задайте собственный
+случайный JWT_SECRET. При смене ключа старые токены перестают действовать.
 Срок действия по умолчанию 30 минут. Переменные процесса имеют приоритет над .env.
+Для контейнера задайте DATABASE_URL=sqlite:////data/cancel.db и подключите
+постоянный том к /data с правами записи для пользователя приложения.
+
+## Демонстрация без ML-модели
+
+Команда `python -m scripts.seed_demo` необязательна. Каждый запуск создаёт
+нового пользователя в выбранной базе и выводит его случайные логин и пароль.
+Запускайте только на локальной демонстрационной базе. Для отдельной базы
+до миграции задайте `$env:DATABASE_URL = "sqlite:///./demo.db"`.
+
+Скопируйте реквизиты из терминала в POST /auth/login. Вставьте access_token
+в Authorize. GET /history покажет три синтетические записи demo-synthetic-v1
+с вероятностями 0.81, 0.45 и 0.12. Фильтр risk_level=high оставит одну.
+Это заранее заданные примеры для проверки хранения и фильтрации.
+После удаления записи по её id ожидается 204, при повторе 404.
+Для проверки изоляции зарегистрируйте второго пользователя и смените токен.
 
 ## Проверка через Swagger
 
@@ -33,24 +48,28 @@ python -m uvicorn app.main:app
 
 ## Подключение части 1
 
-В app/main.py подключены роутеры app.auth и app.history.
-В обработчик POST /forward добавьте параметры db: DB и user: CurrentUser.
-FastAPI получит сессию и владельца по JWT. После успешного расчёта вызовите
+В app/main.py подключены роутеры app.auth и app.history. Пример для модуля
+части 1 предполагает, что команда определила Booking и predict в своём ML-модуле.
+Функция predict должна возвращать Forecast с вероятностью, версией модели и порогами.
 
 ```python
+from fastapi import APIRouter
 from app.auth import DB, CurrentUser
 from app.history import save_prediction
-from app.schemas import Forecast, Thresholds
+from app.schemas import Forecast, HistoryItem
+from app.ml import Booking, predict  # модуль части 1
 
-# Внутри обработчика booking является валидированной схемой Pydantic v2.
-forecast = Forecast(
-    cancel_probability=probability,
-    model_version=version,
-    thresholds=Thresholds(medium=medium_threshold, high=high_threshold),
-)
-item = save_prediction(db, user, booking, forecast)
+router = APIRouter()
+
+@router.post("/forward")
+def forward(booking: Booking, db: DB, user: CurrentUser) -> HistoryItem:
+    forecast: Forecast = predict(booking)
+    return save_prediction(db, user, booking, forecast)
 ```
 
+Подключите роутер через app.include_router в app/main.py.
+Пользователь определяется по подписи и сроку действия JWT. Не принимайте
+user_id из тела запроса. При ошибке модели не вызывайте save_prediction.
 Передавайте плоскую схему брони без персональных данных, целевой переменной
 и полей, недоступных на момент прогноза. Даты сериализуются в ISO.
 Версия, вероятность и пороги поступают от модели на сервере.
