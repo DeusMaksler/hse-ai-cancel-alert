@@ -185,7 +185,7 @@ def test_inactive_user(client):
         user = db.scalar(select(User).where(User.username == "disabled_user"))
         user.is_active = False
         db.commit()
-    assert client.get("/history", headers=headers).status_code == 401
+    assert client.get("/history", headers=headers).status_code == 403
     assert (
         client.post(
             "/auth/login",

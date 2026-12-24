@@ -41,6 +41,10 @@ class Token(BaseModel):
     token_type: Literal["bearer"] = "bearer"
 
 
+class AccessError(BaseModel):
+    detail: str
+
+
 Risk = Literal["low", "medium", "high"]
 
 

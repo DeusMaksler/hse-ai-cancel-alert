@@ -6,13 +6,11 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
-from .auth import DB, CurrentUser
+from .auth import AUTH_RESPONSES, DB, CurrentUser
 from .models import Prediction, User
 from .schemas import Forecast, HistoryItem, HistoryPage, Risk
 
-router = APIRouter(
-    prefix="/history", tags=["История"], responses={401: {"description": "Нужен JWT"}}
-)
+router = APIRouter(prefix="/history", tags=["История"], responses=AUTH_RESPONSES)
 
 
 def build_prediction(user: User, booking: BaseModel, forecast: Forecast) -> Prediction:

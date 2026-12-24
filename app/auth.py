@@ -1,5 +1,5 @@
 from datetime import UTC, datetime, timedelta
-from typing import Annotated
+from typing import Annotated, Any
 
 import jwt
 from argon2 import PasswordHasher
@@ -12,13 +12,18 @@ from sqlalchemy.orm import Session
 
 from .db import get_db, settings
 from .models import User
-from .schemas import Credentials, Profile, Token
+from .schemas import AccessError, Credentials, Profile, Token
 
 router = APIRouter(prefix="/auth", tags=["Авторизация"])
 DB = Annotated[Session, Depends(get_db)]
 bearer = HTTPBearer(auto_error=False)
 hasher = PasswordHasher()
 _dummy = hasher.hash("dummy")
+INACTIVE_ACCOUNT = "Учётная запись отключена"
+AUTH_RESPONSES: dict[int | str, dict[str, Any]] = {
+    401: {"model": AccessError, "description": "Требуется действующий JWT"},
+    403: {"model": AccessError, "description": INACTIVE_ACCOUNT},
+}
 
 
 def unauthorized():
@@ -43,8 +48,10 @@ def current_user(
     except (jwt.InvalidTokenError, ValueError, TypeError):
         raise unauthorized() from None
     user = db.get(User, uid)
-    if not user or not user.is_active:
+    if user is None:
         raise unauthorized()
+    if not user.is_active:
+        raise HTTPException(status_code=403, detail=INACTIVE_ACCOUNT)
     return user
 
 
@@ -93,6 +100,6 @@ def login(data: Credentials, db: DB) -> Token:
     return Token(access_token=token)
 
 
-@router.get("/me", response_model=Profile, responses={401: {"description": "Нужен JWT"}})
+@router.get("/me", response_model=Profile, responses=AUTH_RESPONSES)
 def me(user: CurrentUser):
     return user

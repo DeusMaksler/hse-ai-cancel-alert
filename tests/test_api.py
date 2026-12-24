@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import Settings, get_engine
-from app.models import User
+from app.models import Prediction, User
 from app.schemas import BookingInput
 
 
@@ -85,6 +85,31 @@ def test_private_endpoints_require_jwt(client, booking, auth):
         assert response.headers["www-authenticate"] == "Bearer"
 
 
+def test_disabled_account_cannot_use_an_existing_token(client, signup, booking):
+    headers = signup("inactive_owner")
+    saved = client.post("/forward", headers=headers, json=booking)
+    assert saved.status_code == 200
+    prediction_id = saved.json()["id"]
+    uid = client.get("/auth/me", headers=headers).json()["id"]
+    with Session(get_engine()) as db:
+        db.get(User, uid).is_active = False
+        db.commit()
+
+    for response in (
+        client.get("/auth/me", headers=headers),
+        client.post("/forward", headers=headers, json=booking),
+        client.get("/history", headers=headers),
+        client.delete(f"/history/{prediction_id}", headers=headers),
+    ):
+        assert response.status_code == 403
+        assert response.json() == {"detail": "Учётная запись отключена"}
+        assert "www-authenticate" not in response.headers
+
+    with Session(get_engine()) as db:
+        ids = db.scalars(select(Prediction.id).where(Prediction.user_id == uid)).all()
+        assert ids == [prediction_id]
+
+
 def test_registration_stores_only_password_hash(client):
     password = secrets.token_hex(16)
     data = {"username": "hash_check", "password": password}
@@ -128,11 +153,17 @@ def test_openapi_contract(client):
     for path in ("/health", "/info"):
         assert not paths[path]["get"].get("security")
     assert "503" in paths["/health"]["get"]["responses"]
-    protected = [("/forward", "post"), ("/history", "get"), ("/history/{prediction_id}", "delete")]
+    protected = [
+        ("/auth/me", "get"),
+        ("/forward", "post"),
+        ("/history", "get"),
+        ("/history/{prediction_id}", "delete"),
+    ]
     for path, method in protected:
         operation = paths[path][method]
         assert operation["security"] == [{"HTTPBearer": []}]
         assert "401" in operation["responses"]
+        assert "403" in operation["responses"]
     assert client.get("/info").json()["description"]
 
 

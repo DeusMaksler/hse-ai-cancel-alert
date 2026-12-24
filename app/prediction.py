@@ -12,7 +12,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request
 
-from .auth import DB, CurrentUser
+from .auth import AUTH_RESPONSES, DB, CurrentUser
 from .history import save_prediction
 from .schemas import BookingInput, HistoryItem, InfoOut
 from .services.prediction import PredictionService
@@ -34,7 +34,7 @@ def info(service: Annotated[PredictionService, Depends(get_service)]) -> InfoOut
 @router.post(
     "/forward",
     response_model=HistoryItem,
-    responses={401: {"description": "Нужен JWT"}},
+    responses=AUTH_RESPONSES,
     summary="Predict cancellation risk for one booking",
 )
 def forward(
