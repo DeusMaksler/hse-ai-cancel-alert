@@ -18,7 +18,7 @@ from app.ml.features import build_features
 from app.schemas import BookingInput, Forecast, InfoOut, Thresholds, ValidationMetrics
 
 LIMITATIONS: list[str] = [
-    "Пороги RISK_MEDIUM=0.3 и RISK_HIGH=0.6 не подбирались.",
+    "Пороги риска заданы в настройках и не оптимизировались на данных.",
     "adr и total_of_special_requests должны быть известны на момент бронирования.",
     "Модель обучена на двух португальских отелях (2015-2017 годы).",
 ]
@@ -101,6 +101,7 @@ class PredictionService:
     def info(self) -> InfoOut:
         """Return model metadata for ``GET /info``."""
         return InfoOut(
+            description="Модель случайного леса оценивает вероятность отмены брони отеля.",
             name=self._meta["name"],
             version=self._meta["version"],
             training_date=self._meta["training_date"],

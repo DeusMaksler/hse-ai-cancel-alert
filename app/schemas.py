@@ -6,7 +6,7 @@ Merged: part 2 (auth / history) plus part 1 (booking input / model info).
 from __future__ import annotations
 
 import datetime as dt
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import (
     BaseModel,
@@ -16,6 +16,12 @@ from pydantic import (
     field_validator,
     model_validator,
 )
+
+
+class HealthOut(BaseModel):
+    status: Literal["ok", "unavailable"]
+    database: bool
+    model: bool
 
 
 class Credentials(BaseModel):
@@ -93,6 +99,7 @@ class ValidationMetrics(BaseModel):
 class InfoOut(BaseModel):
     """Response schema of ``GET /info``."""
 
+    description: str
     name: str
     version: str
     training_date: str
@@ -103,10 +110,14 @@ class InfoOut(BaseModel):
     limitations: list[str]
 
 
+Count = Annotated[int, Field(ge=0, le=2_147_483_647, strict=True)]
+
+
 class BookingInput(BaseModel):
     """A confirmed hotel booking as known at booking time."""
 
     model_config = ConfigDict(
+        extra="forbid",
         json_schema_extra={
             "example": {
                 "hotel": "Resort Hotel",
@@ -137,12 +148,12 @@ class BookingInput(BaseModel):
 
     hotel: Literal["Resort Hotel", "City Hotel"]
     arrival_date: dt.date
-    lead_time: int = Field(ge=0)
-    stays_in_week_nights: int = Field(ge=0)
-    stays_in_weekend_nights: int = Field(ge=0)
-    adults: int = Field(ge=0)
-    children: int = Field(default=0, ge=0)
-    babies: int = Field(default=0, ge=0)
+    lead_time: Count
+    stays_in_week_nights: Count
+    stays_in_weekend_nights: Count
+    adults: Count
+    children: Count = 0
+    babies: Count = 0
     meal: Literal["BB", "FB", "HB", "SC", "Undefined"]
     country: str = Field(pattern=r"^(Unknown|[A-Z]{2,3})$")
     market_segment: Literal[
@@ -157,15 +168,23 @@ class BookingInput(BaseModel):
     ]
     distribution_channel: Literal["TA/TO", "Direct", "Corporate", "GDS", "Undefined"]
     is_repeated_guest: Literal[0, 1]
-    previous_cancellations: int = Field(ge=0)
-    previous_bookings_not_canceled: int = Field(ge=0)
+    previous_cancellations: Count
+    previous_bookings_not_canceled: Count
     reserved_room_type: Literal["A", "B", "C", "D", "E", "F", "G", "H", "L", "P"]
-    agent: str | None = Field(default=None, pattern=r"^\d+$")
+    agent: str | None = Field(default=None, pattern=r"^[0-9]+$", max_length=19)
     customer_type: Literal["Transient", "Contract", "Transient-Party", "Group"]
     adr: float = Field(ge=0, le=1000)
-    total_of_special_requests: int = Field(ge=0)
+    total_of_special_requests: Count
     has_company: bool
     was_in_waiting_list: bool = False
+
+    @field_validator("agent")
+    @classmethod
+    def agent_fits_int64(cls, value: str | None) -> str | None:
+        # Feature preparation converts the identifier to pandas Int64.
+        if value is not None and int(value) > 2**63 - 1:
+            raise ValueError("agent exceeds the supported range")
+        return value
 
     @model_validator(mode="after")
     def _check_guests(self) -> BookingInput:

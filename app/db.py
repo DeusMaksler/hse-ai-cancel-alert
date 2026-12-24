@@ -7,9 +7,12 @@ from sqlalchemy import create_engine, event
 from sqlalchemy.orm import Session
 
 
-class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+class DatabaseSettings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
     database_url: str = "sqlite:///./cancel.db"
+
+
+class Settings(DatabaseSettings):
     jwt_secret: SecretStr
     access_token_minutes: int = Field(default=30, ge=1, le=1440)
 
@@ -39,7 +42,7 @@ def settings():
 
 
 def build_engine(url: str):
-    engine = create_engine(url, pool_pre_ping=True)
+    engine = create_engine(url, pool_pre_ping=True, hide_parameters=True)
     if engine.dialect.name == "sqlite":
 
         @event.listens_for(engine, "connect")
@@ -51,7 +54,8 @@ def build_engine(url: str):
 
 @lru_cache
 def get_engine():
-    return build_engine(settings().database_url)
+    # Alembic needs only the database configuration, never the JWT signing key.
+    return build_engine(DatabaseSettings().database_url)
 
 
 def get_db():

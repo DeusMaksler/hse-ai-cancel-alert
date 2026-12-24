@@ -8,17 +8,16 @@ a few have country, agent or company blanked on purpose.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import joblib
 import pandas as pd
-import pytest
-from alembic import command
-from alembic.config import Config
-from fastapi.testclient import TestClient
 from pydantic import ValidationError
+from sqlalchemy.orm import Session
+from starlette.datastructures import State
 
-from app.db import get_engine, settings
+from app.db import build_engine, get_db, settings
 from app.main import app
 from app.ml.features import build_features
 from app.schemas import BookingInput
@@ -26,59 +25,35 @@ from app.services.prediction import PredictionService
 
 SAMPLE = Path(__file__).with_name("data") / "hotels_sample.csv"
 
-BOOKING = {
-    "hotel": "Resort Hotel",
-    "arrival_date": "2015-07-01",
-    "lead_time": 342,
-    "stays_in_week_nights": 4,
-    "stays_in_weekend_nights": 0,
-    "adults": 2,
-    "children": 0,
-    "babies": 0,
-    "meal": "BB",
-    "country": "PRT",
-    "market_segment": "Direct",
-    "distribution_channel": "Direct",
-    "is_repeated_guest": 0,
-    "previous_cancellations": 0,
-    "previous_bookings_not_canceled": 0,
-    "reserved_room_type": "A",
-    "agent": None,
-    "customer_type": "Transient",
-    "adr": 120.0,
-    "total_of_special_requests": 1,
-    "has_company": False,
-    "was_in_waiting_list": False,
-}
+BOOKING = json.loads(Path("examples/booking.json").read_text(encoding="utf-8"))
 
 
-@pytest.fixture(scope="module")
-def client(tmp_path_factory):
-    import pytest
-
-    with pytest.MonkeyPatch.context() as mp:
-        url = "sqlite:///" + (tmp_path_factory.mktemp("db") / "tests.db").as_posix()
-        mp.setenv("DATABASE_URL", url)
-        mp.setenv("JWT_SECRET", "x" * 40)
-        settings.cache_clear()
-        get_engine.cache_clear()
-        config = Config("alembic.ini")
-        command.upgrade(config, "head")
-        command.check(config)
-        with TestClient(app) as session:
-            yield session
-        command.downgrade(config, "base")
-        get_engine().dispose()
-        get_engine.cache_clear()
-        settings.cache_clear()
+def test_health(client):
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": True, "model": True}
 
 
-def signup(client, name):
-    data = {"username": name, "password": "test-pass-123"}
-    res = client.post("/auth/register", json=data)
-    assert res.status_code == 201
-    token = client.post("/auth/login", json=data).json()["access_token"]
-    return {"Authorization": "Bearer " + token}
+def test_health_without_model(client, monkeypatch):
+    monkeypatch.setattr(app, "state", State())
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json() == {"status": "unavailable", "database": True, "model": False}
+
+
+def test_health_before_migrations(client, monkeypatch):
+    def empty_db():
+        engine = build_engine("sqlite://")
+        try:
+            with Session(engine) as db:
+                yield db
+        finally:
+            engine.dispose()
+
+    monkeypatch.setitem(app.dependency_overrides, get_db, empty_db)
+    response = client.get("/health")
+    assert response.status_code == 503
+    assert response.json() == {"status": "unavailable", "database": False, "model": True}
 
 
 def test_info_endpoint(client):
@@ -93,8 +68,8 @@ def test_info_endpoint(client):
     assert body["limitations"]
 
 
-def test_forward_and_history(client):
-    headers = signup(client, "ml_user")
+def test_forward_and_history(client, signup):
+    headers = signup("ml_user")
     res = client.post("/forward", json=BOOKING, headers=headers)
     assert res.status_code == 200, res.text
     item = res.json()
@@ -120,8 +95,8 @@ def test_forward_and_history(client):
     assert res.status_code == 401
 
 
-def test_forward_unknown_country(client):
-    headers = signup(client, "unknown_user")
+def test_forward_unknown_country(client, signup):
+    headers = signup("unknown_user")
     payload = dict(BOOKING, country="Unknown")
     res = client.post("/forward", json=payload, headers=headers)
     assert res.status_code == 200, res.text
@@ -172,10 +147,10 @@ def _to_booking(row) -> BookingInput:
     )
 
 
-def test_predict_consistency_on_real_sample():
+def test_predict_consistency_on_real_sample(client):
     """Service predictions must match the persisted pipeline exactly (1e-9)."""
     cfg = settings()
-    service = PredictionService.load(cfg.model_path, cfg.meta_path, cfg.risk_medium, cfg.risk_high)
+    service: PredictionService = client.app.state.prediction_service
     model = joblib.load(cfg.model_path)
 
     df = pd.read_csv(SAMPLE)

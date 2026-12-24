@@ -1,0 +1,78 @@
+x-runtime: &runtime
+  build:
+    context: .
+    target: runtime
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs:
+    - /tmp:rw,noexec,nosuid,nodev,size=64m
+
+x-database: &database
+  DATABASE_URL: postgresql+psycopg://
+  PGHOST: db
+  PGDATABASE: cancel_alert
+  PGCONNECT_TIMEOUT: "3"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: cancel_alert
+      POSTGRES_USER: cancel_alert
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  migrate:
+    <<: *runtime
+    command: ["python", "-m", "scripts.migrate"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *database
+      PGUSER: cancel_alert
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+
+  api:
+    <<: *runtime
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *database
+      PGUSER: cancel_api
+      PGPASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-30}
+      MODEL_PATH: ${MODEL_PATH:-artifacts/model.joblib}
+      META_PATH: ${META_PATH:-artifacts/model_meta.json}
+      RISK_MEDIUM: ${RISK_MEDIUM:-0.3}
+      RISK_HIGH: ${RISK_HIGH:-0.6}
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=4).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  tests:
+    profiles: ["test"]
+    build:
+      context: .
+      target: test
+    network_mode: none
+
+volumes:
+  postgres_data:

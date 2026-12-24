@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from . import auth, history, prediction
+from . import auth, health, history, prediction
 from .db import settings
 from .services.prediction import PredictionService
 
@@ -20,6 +20,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Cancel Alert", lifespan=lifespan)
+app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(history.router)
 app.include_router(prediction.router)
