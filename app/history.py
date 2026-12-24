@@ -1,6 +1,9 @@
+from typing import cast
+
 from fastapi import APIRouter, HTTPException, Path, Query
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
 from .auth import DB, CurrentUser
@@ -22,9 +25,7 @@ def build_prediction(user: User, booking: BaseModel, forecast: Forecast) -> Pred
     )
 
 
-def save_prediction(
-    db: Session, user: User, booking: BaseModel, forecast: Forecast
-) -> HistoryItem:
+def save_prediction(db: Session, user: User, booking: BaseModel, forecast: Forecast) -> HistoryItem:
     """Commit a validated booking and server-generated forecast together."""
     row = build_prediction(user, booking, forecast)
     db.add(row)
@@ -52,7 +53,7 @@ def history(
         filters.append(Prediction.risk_level == risk_level)
     if model_version:
         filters.append(Prediction.model_version == model_version)
-    total = db.scalar(select(func.count()).select_from(Prediction).where(*filters))
+    total = db.scalar(select(func.count()).select_from(Prediction).where(*filters)) or 0
     rows = db.scalars(
         select(Prediction)
         .where(*filters)
@@ -60,9 +61,7 @@ def history(
         .offset(offset)
         .limit(limit)
     )
-    return HistoryPage(
-        total=total, items=[HistoryItem.model_validate(row) for row in rows]
-    )
+    return HistoryPage(total=total, items=[HistoryItem.model_validate(row) for row in rows])
 
 
 @router.delete(
@@ -70,13 +69,12 @@ def history(
     status_code=204,
     responses={404: {"description": "Запись не найдена"}},
 )
-def remove_prediction(
-    db: DB, user: CurrentUser, prediction_id: int = Path(ge=1, le=2147483647)
-):
-    result = db.execute(
-        delete(Prediction).where(
-            Prediction.id == prediction_id, Prediction.user_id == user.id
-        )
+def remove_prediction(db: DB, user: CurrentUser, prediction_id: int = Path(ge=1, le=2147483647)):
+    result = cast(
+        CursorResult,
+        db.execute(
+            delete(Prediction).where(Prediction.id == prediction_id, Prediction.user_id == user.id)
+        ),
     )
     if not result.rowcount:
         raise HTTPException(404, "Запись не найдена")

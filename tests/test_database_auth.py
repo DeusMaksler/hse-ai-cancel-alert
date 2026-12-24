@@ -77,14 +77,9 @@ def test_auth(client):
     now = int(datetime.now(UTC).timestamp())
     key = settings().jwt_secret.get_secret_value()
     for secret, expiry in [(key, now - 30), (secrets.token_hex(32), now + 300)]:
-        token = jwt.encode(
-            {"sub": "1", "iat": now - 60, "exp": expiry}, secret, algorithm="HS256"
-        )
+        token = jwt.encode({"sub": "1", "iat": now - 60, "exp": expiry}, secret, algorithm="HS256")
         assert (
-            client.get(
-                "/history", headers={"Authorization": "Bearer " + token}
-            ).status_code
-            == 401
+            client.get("/history", headers={"Authorization": "Bearer " + token}).status_code == 401
         )
 
 
@@ -101,19 +96,12 @@ def test_history(client):
         "total": 2,
         "items": [row],
     }
+    assert client.get("/history?offset=1", headers=owner).json()["items"][0]["risk_level"] == "low"
     assert (
-        client.get("/history?offset=1", headers=owner).json()["items"][0]["risk_level"]
-        == "low"
-    )
-    assert (
-        client.get(
-            "/history?risk_level=high&model_version=test-v1", headers=owner
-        ).json()["total"]
+        client.get("/history?risk_level=high&model_version=test-v1", headers=owner).json()["total"]
         == 1
     )
-    assert (
-        client.get("/history?model_version=absent", headers=owner).json()["total"] == 0
-    )
+    assert client.get("/history?model_version=absent", headers=owner).json()["total"] == 0
     assert client.get("/history?limit=0", headers=owner).status_code == 422
     assert client.get("/history", headers=other).json() == {"total": 0, "items": []}
     url = f"/history/{row['id']}"
@@ -124,9 +112,7 @@ def test_history(client):
 
 
 def test_validation_does_not_echo_password(client):
-    response = client.post(
-        "/auth/register", json={"username": "user", "password": "p4ss!"}
-    )
+    response = client.post("/auth/register", json={"username": "user", "password": "p4ss!"})
     assert response.status_code == 422
     assert "p4ss!" not in response.text
 
@@ -158,9 +144,7 @@ def test_demo_isolation(client):
     assert seed_demo("demo_test") is None
     data = {"username": "demo_test", "password": password}
     token = client.post("/auth/login", json=data).json()["access_token"]
-    rows = client.get("/history", headers={"Authorization": "Bearer " + token}).json()[
-        "items"
-    ]
+    rows = client.get("/history", headers={"Authorization": "Bearer " + token}).json()["items"]
     assert [row["risk_level"] for row in rows] == ["high", "medium", "low"]
     assert all(row["model_version"] == "demo-synthetic-v1" for row in rows)
 
@@ -184,12 +168,8 @@ def test_failed_save_rolls_back(client):
             thresholds={"medium": 0.3, "high": 0.7},
         )
         with pytest.raises(ValidationError):
-            save_prediction(
-                db, user, InvalidBooking(nested=Booking(lead_time=7)), forecast
-            )
-        assert (
-            db.scalar(select(Prediction).where(Prediction.user_id == user.id)) is None
-        )
+            save_prediction(db, user, InvalidBooking(nested=Booking(lead_time=7)), forecast)
+        assert db.scalar(select(Prediction).where(Prediction.user_id == user.id)) is None
         save_prediction(db, user, Booking(lead_time=12), forecast)
     assert client.get("/history", headers=headers).json()["total"] == 1
 

@@ -1,0 +1,201 @@
+hotel,is_canceled,lead_time,arrival_date_year,arrival_date_month,arrival_date_week_number,arrival_date_day_of_month,stays_in_weekend_nights,stays_in_week_nights,adults,children,babies,meal,country,market_segment,distribution_channel,is_repeated_guest,previous_cancellations,previous_bookings_not_canceled,reserved_room_type,assigned_room_type,booking_changes,deposit_type,agent,company,days_in_waiting_list,customer_type,adr,required_car_parking_spaces,total_of_special_requests,reservation_status,reservation_status_date
+Resort Hotel,0,45,2016,May,21,21,2,4,2,0.0,0,BB,NLD,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,75.0,0,1,Check-Out,2016-05-27
+City Hotel,0,9,2016,November,46,11,0,2,2,0.0,0,BB,PRT,Complementary,Direct,0,0,0,A,A,0,No Deposit,,,0,Transient,0.0,1,3,Check-Out,2016-11-13
+City Hotel,0,20,2016,November,46,8,0,2,2,0.0,0,SC,FRA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,185.0,0,1,Check-Out,2016-11-10
+Resort Hotel,1,293,2016,June,26,21,0,5,2,0.0,0,BB,,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,242.0,,0,Transient,72.0,0,0,Canceled,2016-05-19
+Resort Hotel,0,5,2016,April,18,27,0,1,1,0.0,0,BB,,Corporate,Corporate,0,0,5,A,D,0,No Deposit,,269.0,0,Transient,45.0,0,0,Check-Out,2016-04-28
+City Hotel,0,0,2016,August,32,1,1,0,1,0.0,0,BB,,Corporate,Corporate,0,0,0,A,A,0,No Deposit,,40.0,0,Transient,65.0,0,1,Check-Out,2016-08-02
+City Hotel,1,159,2016,August,32,5,0,1,1,1.0,0,BB,,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,8.0,,0,Transient,105.3,0,0,Canceled,2016-03-11
+Resort Hotel,1,321,2017,May,22,28,2,5,2,0.0,0,BB,,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,240.0,,0,Transient,89.87,0,2,Canceled,2016-12-03
+City Hotel,0,70,2017,July,28,11,0,1,2,0.0,0,SC,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Group,120.0,0,1,Check-Out,2017-07-12
+City Hotel,1,295,2015,August,32,8,2,1,2,0.0,0,BB,PRT,Groups,TA/TO,0,1,0,A,A,0,No Deposit,1.0,,0,Transient-Party,62.8,0,0,Canceled,2015-01-01
+Resort Hotel,0,41,2016,May,23,31,0,1,1,0.0,0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,D,E,0,No Deposit,,251.0,0,Transient,78.0,0,0,Check-Out,2016-06-01
+Resort Hotel,0,151,2016,September,40,28,0,2,2,0.0,0,BB,HUN,Online TA,TA/TO,0,0,0,A,A,1,No Deposit,240.0,,0,Transient,111.0,1,1,Check-Out,2016-09-30
+Resort Hotel,0,152,2016,September,40,26,3,7,2,0.0,0,HB,CN,Groups,TA/TO,0,0,0,A,A,0,No Deposit,15.0,,0,Transient-Party,82.0,0,1,Check-Out,2016-10-06
+City Hotel,1,200,2016,October,44,24,1,3,2,0.0,0,BB,NLD,Direct,Direct,0,0,0,D,D,0,No Deposit,,,0,Transient,100.3,0,0,Canceled,2016-09-13
+City Hotel,0,468,2017,July,30,29,2,1,2,0.0,0,BB,AUS,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Transient-Party,112.67,0,1,Check-Out,2017-08-01
+Resort Hotel,1,222,2016,November,48,26,2,1,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,,,0,Transient,30.0,0,0,Canceled,2016-10-18
+City Hotel,1,71,2016,July,29,12,2,6,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Transient,93.6,0,0,Canceled,2016-05-03
+City Hotel,0,31,2016,November,49,27,2,3,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,1,No Deposit,,,0,Transient,66.71,0,1,Check-Out,2016-12-02
+City Hotel,0,13,2016,April,18,26,0,3,2,0.0,0,HB,DEU,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,58.0,,0,Transient-Party,96.0,0,0,Check-Out,2016-04-29
+City Hotel,0,87,2016,March,12,14,1,4,2,0.0,0,BB,FRA,Direct,Direct,0,0,0,A,A,0,No Deposit,,,0,Transient,72.25,0,2,Check-Out,2016-03-19
+City Hotel,1,161,2016,March,13,25,1,2,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,12.0,,101,Transient,130.0,0,0,Canceled,2016-02-10
+City Hotel,1,6,2015,August,34,17,1,2,2,0.0,0,BB,PRT,Direct,Direct,0,0,0,A,D,1,No Deposit,14.0,,0,Transient,75.0,0,2,Canceled,2015-08-17
+City Hotel,1,44,2016,February,8,17,0,3,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,44.0,,3,Transient,75.0,0,0,Canceled,2016-01-16
+Resort Hotel,1,97,2015,September,38,16,2,5,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,240.0,,0,Transient,89.0,0,1,Canceled,2015-09-10
+Resort Hotel,1,56,2015,August,34,18,0,3,2,0.0,0,HB,PRT,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,240.0,,0,Transient,213.0,0,1,Canceled,2015-07-31
+City Hotel,0,0,2017,February,8,24,0,1,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,1,2,14,A,A,0,No Deposit,94.0,,0,Transient,65.0,0,3,Check-Out,2017-02-25
+Resort Hotel,1,244,2017,June,25,18,2,5,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,40.0,,0,Contract,56.7,0,0,Canceled,2017-01-09
+City Hotel,0,175,2017,July,29,21,1,2,2,1.0,0,BB,CHN,Online TA,TA/TO,0,0,0,A,A,3,No Deposit,9.0,,0,Transient,126.63,0,3,Check-Out,2017-07-24
+City Hotel,1,83,2017,August,33,14,1,2,2,1.0,0,BB,FRA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,170.0,0,1,Canceled,2017-05-24
+Resort Hotel,0,88,2016,May,23,30,2,5,2,0.0,0,BB,IRL,Offline TA/TO,TA/TO,0,0,0,A,C,1,No Deposit,171.0,,0,Transient,59.6,0,0,Check-Out,2016-06-06
+City Hotel,0,418,2016,September,40,26,1,2,2,0.0,0,HB,DEU,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,132.0,,223,Transient-Party,107.0,0,0,Check-Out,2016-09-29
+City Hotel,1,161,2016,March,13,25,1,2,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,12.0,,101,Transient,130.0,0,0,Canceled,2016-02-10
+Resort Hotel,0,120,2016,December,53,25,2,3,2,0.0,0,HB,ESP,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,240.0,,0,Transient,86.4,0,2,Check-Out,2016-12-30
+City Hotel,0,1,2016,November,47,19,0,1,2,0.0,0,BB,ESP,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,111.0,0,1,Check-Out,2016-11-20
+Resort Hotel,1,112,2016,June,25,13,2,5,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,327.0,,0,Transient,57.6,0,0,Canceled,2016-03-01
+City Hotel,1,180,2016,October,40,1,2,1,2,0.0,0,BB,IRL,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,108.9,0,0,Canceled,2016-08-31
+Resort Hotel,0,2,2017,January,4,25,0,1,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,F,G,0,No Deposit,146.0,,0,Transient,59.5,0,0,Check-Out,2017-01-26
+City Hotel,0,131,2015,August,33,15,2,1,2,0.0,0,HB,ITA,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,17.0,,0,Transient-Party,94.5,0,0,Check-Out,2015-08-18
+City Hotel,1,191,2017,August,31,5,1,1,2,0.0,0,BB,USA,Online TA,TA/TO,0,0,0,D,D,3,No Deposit,9.0,,0,Transient,139.5,0,0,Canceled,2017-07-12
+City Hotel,0,11,2016,October,41,3,1,2,2,0.0,0,BB,FRA,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,28.0,,0,Transient,85.0,0,0,Check-Out,2016-10-06
+City Hotel,1,161,2016,March,13,25,1,2,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,12.0,,101,Transient,130.0,0,0,Canceled,2016-02-10
+City Hotel,0,2,2016,February,7,10,2,4,2,0.0,0,SC,AGO,Online TA,TA/TO,0,0,0,A,A,5,No Deposit,9.0,,0,Transient,80.67,0,0,Check-Out,2016-02-16
+City Hotel,1,301,2016,July,31,30,1,1,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,6.0,,0,Transient-Party,109.0,0,0,Canceled,2016-07-26
+City Hotel,0,44,2016,November,47,15,1,5,2,0.0,0,SC,FRA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,7.0,,0,Transient,54.71,0,1,Check-Out,2016-11-21
+Resort Hotel,0,2,2017,July,29,17,1,5,2,0.0,0,HB,ESP,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,209.5,0,1,Check-Out,2017-07-23
+Resort Hotel,0,226,2017,March,12,25,2,2,1,0.0,0,BB,IRL,Online TA,TA/TO,0,0,0,A,C,0,No Deposit,314.0,,0,Transient-Party,28.64,0,0,Check-Out,2017-03-29
+City Hotel,1,132,2016,December,49,3,2,2,3,0.0,0,BB,BRA,Online TA,TA/TO,0,0,0,D,D,2,No Deposit,9.0,,0,Transient,119.0,0,1,Canceled,2016-08-19
+City Hotel,1,104,2015,December,49,3,0,3,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,55.0,,0,Transient,75.0,0,0,Canceled,2015-09-07
+City Hotel,1,11,2016,June,25,14,0,3,2,0.0,0,BB,PRT,Corporate,Corporate,0,0,0,D,D,0,Non Refund,,51.0,0,Transient,90.0,0,0,Canceled,2016-06-03
+City Hotel,0,22,2015,December,51,18,0,1,1,0.0,0,BB,PRT,Corporate,Corporate,0,0,0,A,A,0,No Deposit,,40.0,0,Transient-Party,65.0,0,0,Check-Out,2015-12-19
+City Hotel,0,41,2017,April,17,23,1,0,1,0.0,0,BB,GBR,Direct,Direct,0,0,0,A,A,1,No Deposit,14.0,,0,Transient,116.1,0,0,Check-Out,2017-04-24
+Resort Hotel,0,1,2016,August,34,18,0,1,2,2.0,0,BB,RUS,Online TA,TA/TO,0,0,0,G,G,0,No Deposit,240.0,,0,Transient,259.0,0,0,Check-Out,2016-08-19
+City Hotel,1,102,2015,October,42,16,0,2,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,6.0,,0,Transient-Party,101.5,0,0,Canceled,2015-07-06
+City Hotel,1,348,2017,June,22,3,2,1,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,6.0,,0,Transient,90.0,0,0,Canceled,2017-05-16
+City Hotel,1,30,2017,January,3,20,0,1,2,1.0,0,BB,CHN,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,122.4,0,0,Canceled,2017-01-03
+City Hotel,0,5,2015,August,35,24,1,3,2,0.0,0,BB,FRA,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,9.0,,0,Contract,90.0,0,2,Check-Out,2015-08-28
+Resort Hotel,0,2,2017,January,2,12,0,3,1,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,241.0,,0,Transient,31.45,0,1,Check-Out,2017-01-15
+City Hotel,1,121,2017,August,34,20,2,4,2,0.0,0,SC,USA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,125.0,0,1,Canceled,2017-04-21
+Resort Hotel,0,15,2016,March,14,27,2,2,2,0.0,0,BB,IRL,Direct,Direct,0,0,0,E,E,0,No Deposit,250.0,,0,Transient,66.5,0,0,Check-Out,2016-03-31
+Resort Hotel,0,468,2016,May,20,12,0,2,2,0.0,0,HB,FRA,Groups,TA/TO,0,0,0,A,D,0,No Deposit,249.0,,0,Transient,69.0,0,0,Check-Out,2016-05-14
+Resort Hotel,1,222,2015,September,38,15,1,5,2,0.0,0,FB,PRT,Groups,Corporate,0,1,0,A,A,0,Non Refund,252.0,,0,Transient,49.95,0,0,Canceled,2015-03-03
+City Hotel,0,1,2016,March,10,4,0,1,2,0.0,0,BB,PRT,Direct,Direct,0,0,0,D,F,0,No Deposit,,,0,Transient,70.0,0,2,Check-Out,2016-03-05
+City Hotel,1,87,2017,April,15,15,2,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,1.0,,0,Transient,95.0,0,0,Canceled,2017-01-18
+Resort Hotel,0,30,2015,August,35,24,1,0,3,0.0,0,BB,PRT,Direct,Direct,0,0,0,A,H,0,No Deposit,250.0,,0,Transient,233.0,1,1,Check-Out,2015-08-25
+Resort Hotel,1,245,2016,October,45,31,1,4,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,48.0,0,1,Canceled,2016-04-26
+City Hotel,1,113,2016,February,9,25,0,3,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,1,0,A,A,0,Non Refund,19.0,,44,Transient,75.0,0,0,Canceled,2015-12-18
+Resort Hotel,1,244,2015,September,36,3,0,3,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,19,0,A,A,0,Non Refund,,,0,Transient,36.0,0,0,Canceled,2015-04-29
+City Hotel,0,4,2017,January,2,8,2,5,1,0.0,0,SC,NLD,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,7.0,,0,Transient,52.35,0,1,Check-Out,2017-01-15
+Resort Hotel,0,21,2017,May,20,14,2,3,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,241.0,,0,Transient,106.4,0,1,Check-Out,2017-05-19
+City Hotel,1,30,2016,March,11,9,0,3,2,2.0,0,BB,USA,Online TA,TA/TO,0,0,0,B,B,0,No Deposit,9.0,,0,Transient,77.5,0,0,Canceled,2016-02-11
+Resort Hotel,0,177,2016,August,35,27,3,6,2,1.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,1,No Deposit,15.0,,0,Transient-Party,139.02,0,0,Check-Out,2016-09-05
+City Hotel,0,86,2016,March,13,20,2,2,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient-Party,73.95,0,1,Check-Out,2016-03-24
+City Hotel,0,54,2016,June,26,20,1,3,2,0.0,0,BB,ITA,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,113.4,0,1,Check-Out,2016-06-24
+Resort Hotel,0,2,2017,January,1,4,1,4,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,240.0,,0,Transient,48.0,0,3,Check-Out,2017-01-09
+City Hotel,1,127,2017,March,10,11,1,1,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,58.0,,0,Transient,80.0,0,0,Canceled,2017-01-10
+Resort Hotel,1,24,2015,July,28,9,0,3,2,2.0,0,BB,PRT,Online TA,TA/TO,0,0,0,C,C,0,No Deposit,242.0,,0,Transient,123.0,0,1,Canceled,2015-06-16
+Resort Hotel,0,144,2015,September,37,6,4,10,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,83.15,0,1,Check-Out,2015-09-20
+City Hotel,0,68,2017,March,10,7,1,5,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,22.0,,0,Transient,68.0,0,1,Check-Out,2017-03-13
+Resort Hotel,0,0,2015,November,46,10,0,1,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,E,F,0,No Deposit,240.0,,0,Transient,68.0,0,1,Check-Out,2015-11-11
+City Hotel,0,86,2016,July,27,1,1,2,2,0.0,0,BB,ESP,Offline TA/TO,TA/TO,0,0,0,A,A,3,No Deposit,83.0,,0,Transient,86.36,0,0,Check-Out,2016-07-04
+City Hotel,0,58,2017,January,1,5,1,3,3,0.0,0,HB,ITA,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,7.0,,0,Transient,125.66,0,2,Check-Out,2017-01-09
+City Hotel,0,160,2017,July,30,23,1,0,2,0.0,1,BB,BRA,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,52.0,,0,Transient,89.1,0,2,Check-Out,2017-07-24
+City Hotel,1,30,2017,June,22,2,1,2,2,2.0,0,BB,SEN,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,9.0,,0,Transient,250.0,0,0,Canceled,2017-05-03
+Resort Hotel,0,107,2016,May,19,5,2,5,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,D,D,0,No Deposit,243.0,,0,Contract,46.75,0,1,Check-Out,2016-05-12
+City Hotel,0,2,2016,April,17,18,1,0,2,0.0,0,SC,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,89.0,0,0,Check-Out,2016-04-19
+City Hotel,1,164,2017,August,32,12,2,1,3,0.0,0,BB,ESP,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,175.5,0,0,Canceled,2017-03-20
+City Hotel,0,87,2016,April,15,9,2,2,2,0.0,0,SC,ARG,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,8.0,,0,Transient,80.75,0,2,Check-Out,2016-04-13
+Resort Hotel,0,40,2016,May,21,17,0,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,D,0,No Deposit,248.0,,0,Transient-Party,46.0,0,0,Check-Out,2016-05-19
+City Hotel,1,97,2017,May,21,21,2,1,3,0.0,0,HB,IRL,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,9.0,,0,Transient,205.2,0,0,Canceled,2017-02-15
+City Hotel,0,100,2016,September,40,28,0,4,2,0.0,0,HB,ITA,Offline TA/TO,TA/TO,0,0,0,A,B,1,No Deposit,26.0,,0,Transient-Party,140.0,0,1,Check-Out,2016-10-02
+City Hotel,0,5,2015,September,39,22,0,1,1,0.0,0,BB,PRT,Corporate,Corporate,0,0,0,A,A,0,No Deposit,,40.0,0,Transient,65.0,0,0,Check-Out,2015-09-23
+Resort Hotel,0,80,2016,December,49,2,0,2,2,0.0,0,BB,IRL,Groups,TA/TO,0,0,0,D,D,0,No Deposit,253.0,,0,Transient-Party,51.8,0,1,Check-Out,2016-12-04
+City Hotel,0,12,2016,November,46,9,0,4,1,0.0,0,SC,CHN,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,8.0,,0,Transient,120.06,0,1,Check-Out,2016-11-13
+City Hotel,0,198,2015,October,40,3,1,1,2,0.0,0,BB,ESP,Groups,TA/TO,0,0,0,A,E,0,No Deposit,1.0,,0,Transient-Party,60.0,0,0,Check-Out,2015-10-05
+Resort Hotel,0,66,2016,October,43,18,2,7,2,0.0,0,HB,IRL,Online TA,TA/TO,0,0,0,A,C,0,No Deposit,242.0,,0,Transient,89.78,0,1,Check-Out,2016-10-27
+City Hotel,0,8,2016,December,49,3,2,1,2,2.0,0,HB,ESP,Direct,Direct,0,0,0,E,E,0,No Deposit,14.0,,0,Transient,185.33,0,1,Check-Out,2016-12-06
+City Hotel,0,17,2017,February,9,26,2,1,1,0.0,0,BB,CHN,Groups,TA/TO,0,0,0,D,D,0,No Deposit,30.0,,0,Transient-Party,75.0,0,0,Check-Out,2017-03-01
+Resort Hotel,0,10,2015,August,34,20,0,0,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,240.0,,0,Transient,0.0,0,2,Check-Out,2015-08-20
+City Hotel,1,113,2016,June,27,30,1,3,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,192.0,,0,Transient,85.0,0,0,Canceled,2016-03-16
+Resort Hotel,0,2,2016,October,43,17,1,2,1,0.0,0,BB,,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,327.0,,0,Transient,39.0,0,0,Check-Out,2016-10-20
+Resort Hotel,0,188,2017,August,32,8,2,9,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,174.55,0,2,Check-Out,2017-08-19
+City Hotel,1,192,2016,May,19,5,0,3,2,0.0,0,BB,PRT,Online TA,TA/TO,0,1,0,D,D,0,No Deposit,9.0,,0,Transient,115.2,0,1,Canceled,2015-10-28
+City Hotel,0,0,2016,May,21,15,2,1,2,0.0,0,BB,FRA,Direct,Direct,0,0,0,A,E,0,No Deposit,14.0,,0,Transient,103.5,0,0,Check-Out,2016-05-18
+City Hotel,0,7,2016,August,33,8,1,0,1,0.0,0,BB,FRA,Corporate,Corporate,0,0,0,D,D,0,No Deposit,,227.0,0,Transient,94.0,0,0,Check-Out,2016-08-09
+City Hotel,0,145,2017,July,30,27,0,3,2,0.0,0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,16.0,,0,Transient,80.1,0,1,Check-Out,2017-07-30
+Resort Hotel,1,9,2016,December,53,29,0,3,2,0.0,0,BB,PRT,Direct,Direct,0,0,0,A,A,5,No Deposit,,,0,Transient,78.8,0,1,No-Show,2016-12-29
+Resort Hotel,1,159,2016,November,46,12,2,1,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,314.0,,0,Transient,44.64,0,0,Canceled,2016-06-07
+Resort Hotel,0,3,2016,January,2,3,2,1,2,0.0,0,BB,ZAF,Online TA,TA/TO,0,0,0,A,D,1,No Deposit,240.0,,0,Transient,48.0,0,1,Check-Out,2016-01-06
+City Hotel,1,198,2015,December,49,5,2,1,2,0.0,0,HB,ESP,Groups,TA/TO,0,0,0,A,A,0,Non Refund,1.0,,0,Transient,90.0,0,0,Canceled,2015-10-23
+City Hotel,0,189,2016,July,31,30,2,3,2,0.0,0,BB,AUT,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient-Party,103.7,0,1,Check-Out,2016-08-04
+City Hotel,0,69,2015,October,44,25,2,1,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,D,0,No Deposit,37.0,,58,Transient-Party,85.67,0,0,Check-Out,2015-10-28
+City Hotel,0,164,2015,October,40,2,0,2,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,D,0,No Deposit,19.0,,0,Transient-Party,100.0,0,0,Check-Out,2015-10-04
+Resort Hotel,0,7,2017,March,9,2,0,3,1,0.0,0,BB,GBR,Groups,Corporate,0,0,0,A,A,2,No Deposit,,223.0,0,Transient-Party,29.0,0,0,Check-Out,2017-03-05
+City Hotel,1,101,2016,June,27,27,1,5,1,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,,,0,Transient,140.0,0,0,Canceled,2016-05-06
+Resort Hotel,0,162,2016,March,13,24,0,3,2,0.0,0,Undefined,ESP,Groups,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Transient-Party,84.0,0,0,Check-Out,2016-03-27
+City Hotel,0,11,2016,September,37,5,1,0,1,0.0,0,BB,DEU,Corporate,Corporate,0,0,0,A,A,0,No Deposit,,292.0,0,Transient-Party,112.88,0,0,Check-Out,2016-09-06
+City Hotel,0,213,2017,June,24,13,1,5,2,0.0,0,BB,DEU,Direct,Direct,0,0,0,D,D,0,No Deposit,,,0,Transient-Party,121.5,0,0,Check-Out,2017-06-19
+City Hotel,0,0,2016,March,12,15,0,0,2,0.0,0,BB,PRT,Complementary,Direct,1,0,0,A,A,0,No Deposit,,,0,Transient,0.0,0,0,Check-Out,2016-03-15
+City Hotel,1,290,2015,August,32,3,1,1,2,0.0,0,BB,PRT,Groups,TA/TO,0,1,0,A,A,0,Non Refund,1.0,,0,Contract,62.0,0,0,Canceled,2015-01-01
+City Hotel,1,49,2016,March,11,7,1,2,2,0.0,0,BB,IRL,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,87.3,0,0,Canceled,2016-01-20
+City Hotel,1,47,2017,July,29,16,2,0,1,0.0,0,SC,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,130.0,0,1,Canceled,2017-07-05
+Resort Hotel,1,192,2016,July,31,30,2,5,2,0.0,0,HB,PRT,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,240.0,,0,Transient,205.0,0,0,Canceled,2016-01-28
+Resort Hotel,0,4,2017,January,2,13,0,1,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,314.0,,0,Transient-Party,38.4,0,0,Check-Out,2017-01-14
+City Hotel,0,121,2016,March,12,19,2,2,2,0.0,0,BB,DEU,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,27.0,,0,Transient,43.5,0,0,Check-Out,2016-03-23
+Resort Hotel,1,45,2015,December,49,5,2,1,2,0.0,0,Undefined,PRT,Groups,TA/TO,0,0,0,A,A,0,No Deposit,38.0,,0,Transient-Party,68.0,0,0,Canceled,2015-11-24
+City Hotel,1,35,2016,October,41,3,1,3,2,0.0,0,BB,CHE,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,139.5,0,0,Canceled,2016-08-29
+City Hotel,0,1,2016,April,15,7,0,1,1,0.0,0,SC,ISR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,89.0,0,1,Check-Out,2016-04-08
+Resort Hotel,0,55,2016,September,38,17,2,1,4,0.0,0,BB,USA,Direct,Direct,0,0,0,H,H,4,No Deposit,250.0,,0,Transient,205.67,1,0,Check-Out,2016-09-20
+City Hotel,0,93,2016,July,30,23,0,1,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,22.0,,0,Transient,72.25,0,0,Check-Out,2016-07-24
+City Hotel,0,0,2016,May,21,19,0,1,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,D,E,0,No Deposit,9.0,,0,Transient,223.0,0,0,Check-Out,2016-05-20
+City Hotel,1,87,2016,April,18,30,1,1,1,0.0,0,SC,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,8.0,,0,Transient,111.6,0,1,Canceled,2016-03-04
+City Hotel,1,81,2016,June,26,23,0,1,1,0.0,0,BB,ISR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,90.9,0,0,Canceled,2016-04-04
+Resort Hotel,0,86,2016,April,18,29,2,2,2,0.0,0,BB,IRL,Offline TA/TO,TA/TO,0,0,0,D,D,0,No Deposit,314.0,,0,Transient,52.56,0,0,Check-Out,2016-05-03
+City Hotel,0,17,2016,October,44,29,1,1,2,0.0,0,BB,ESP,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,149.0,1,3,Check-Out,2016-10-31
+City Hotel,1,368,2017,June,26,28,0,3,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,229.0,,0,Transient,90.0,0,0,Canceled,2017-06-06
+City Hotel,0,159,2016,April,15,9,1,1,1,0.0,0,BB,ESP,Offline TA/TO,TA/TO,0,0,0,A,D,1,No Deposit,3.0,,0,Transient-Party,65.0,0,1,Check-Out,2016-04-11
+City Hotel,0,57,2016,April,17,21,0,3,3,0.0,0,BB,DEU,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,137.7,0,2,Check-Out,2016-04-24
+Resort Hotel,0,8,2015,December,49,2,0,1,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,D,0,No Deposit,314.0,,0,Transient,26.0,0,0,Check-Out,2015-12-03
+City Hotel,1,299,2015,August,33,12,0,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,1,0,A,A,0,Non Refund,1.0,,0,Transient-Party,62.0,0,0,Canceled,2015-07-02
+City Hotel,0,28,2017,February,7,15,0,4,2,0.0,0,BB,ITA,Offline TA/TO,TA/TO,0,0,0,A,D,0,No Deposit,28.0,,0,Transient,75.0,0,0,Check-Out,2017-02-19
+City Hotel,1,196,2017,June,26,25,2,1,1,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,117.0,0,2,Canceled,2016-12-13
+Resort Hotel,0,209,2015,July,31,30,1,3,2,0.0,0,BB,BRA,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,156.0,,0,Contract,90.95,0,0,Check-Out,2015-08-03
+City Hotel,0,72,2015,October,44,28,0,3,2,0.0,0,BB,ISR,Groups,TA/TO,0,0,0,A,D,0,No Deposit,37.0,,58,Transient-Party,85.67,0,0,Check-Out,2015-10-31
+City Hotel,0,209,2017,July,29,17,1,1,2,0.0,0,SC,BRA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,89.1,0,2,Check-Out,2017-07-19
+City Hotel,1,302,2015,August,33,15,2,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,1,0,A,A,0,No Deposit,1.0,,0,Transient-Party,62.0,0,0,Canceled,2015-07-06
+City Hotel,1,95,2016,April,16,15,2,3,2,0.0,0,SC,IRL,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,77.35,0,0,Canceled,2016-01-16
+City Hotel,0,134,2017,July,30,25,0,4,3,0.0,0,BB,LUX,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,175.5,0,0,Check-Out,2017-07-29
+City Hotel,0,46,2015,August,34,17,1,1,2,0.0,0,BB,ESP,Groups,TA/TO,0,0,0,A,A,0,No Deposit,1.0,,0,Transient-Party,62.0,0,0,Check-Out,2015-08-19
+Resort Hotel,0,6,2017,March,11,12,1,0,2,0.0,0,BB,PRT,Online TA,TA/TO,1,0,1,D,D,0,No Deposit,240.0,,0,Transient,75.0,0,2,Check-Out,2017-03-13
+City Hotel,1,58,2016,March,14,30,0,4,2,2.0,0,HB,PRT,Online TA,TA/TO,0,0,0,F,F,1,No Deposit,9.0,,0,Transient,202.3,0,2,Canceled,2016-03-28
+City Hotel,0,102,2017,April,17,28,1,2,2,0.0,0,BB,ITA,Offline TA/TO,TA/TO,0,0,0,A,E,0,No Deposit,28.0,,0,Transient,85.0,0,0,Check-Out,2017-05-01
+Resort Hotel,0,208,2016,August,32,1,6,15,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,E,E,2,No Deposit,171.0,,0,Transient,126.0,0,0,Check-Out,2016-08-22
+City Hotel,1,349,2015,October,40,1,0,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,1,0,A,A,0,Non Refund,1.0,,0,Contract,62.0,0,0,Canceled,2015-01-01
+City Hotel,1,28,2017,August,35,28,1,2,2,2.0,0,BB,ESP,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,9.0,,0,Transient,250.0,0,0,Canceled,2017-08-02
+City Hotel,0,154,2017,March,13,26,2,1,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,7.0,,0,Transient,72.07,0,1,Check-Out,2017-03-29
+Resort Hotel,1,19,2016,January,2,8,1,2,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,E,E,0,No Deposit,240.0,,0,Transient,52.8,0,0,Canceled,2016-01-06
+City Hotel,0,130,2017,March,12,23,0,3,2,0.0,0,SC,CHE,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,79.2,0,2,Check-Out,2017-03-26
+City Hotel,0,12,2017,April,18,30,2,1,2,0.0,0,BB,ROU,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,153.33,0,1,Check-Out,2017-05-03
+City Hotel,0,39,2016,May,23,29,1,0,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,122.4,0,1,Check-Out,2016-05-30
+Resort Hotel,0,385,2016,October,43,19,1,4,2,0.0,0,BB,GBR,Groups,Corporate,0,0,0,A,A,1,No Deposit,,,0,Transient-Party,49.0,0,0,Check-Out,2016-10-24
+City Hotel,0,465,2017,July,30,26,0,3,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,229.0,,0,Transient-Party,112.67,0,1,Check-Out,2017-07-29
+City Hotel,0,75,2016,November,47,17,0,3,2,0.0,0,SC,IRL,Online TA,TA/TO,0,0,0,A,E,0,No Deposit,9.0,,0,Transient,79.2,0,3,Check-Out,2016-11-20
+Resort Hotel,1,59,2016,May,20,8,2,0,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,15.0,,0,Transient,41.4,0,0,Canceled,2016-03-11
+Resort Hotel,0,191,2017,April,18,30,2,5,1,0.0,0,HB,GBR,Groups,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Transient-Party,56.71,0,0,Check-Out,2017-05-07
+Resort Hotel,0,1,2017,June,23,10,2,1,2,0.0,0,BB,PRT,Direct,TA/TO,0,0,0,A,A,0,No Deposit,,,0,Group,135.0,0,0,Check-Out,2017-06-13
+City Hotel,0,196,2017,August,33,14,1,2,2,0.0,0,SC,BEL,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,28.0,,0,Transient,71.1,0,0,Check-Out,2017-08-17
+City Hotel,0,207,2016,October,44,28,2,2,2,0.0,0,SC,AUT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,7.0,,0,Transient,62.54,0,1,Check-Out,2016-11-01
+City Hotel,1,151,2016,July,29,11,1,1,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,D,D,0,No Deposit,85.0,,0,Transient-Party,82.45,0,1,Canceled,2016-02-11
+City Hotel,1,265,2017,June,25,24,4,8,2,0.0,0,BB,DNK,Online TA,TA/TO,0,0,0,A,A,1,No Deposit,9.0,,0,Transient,114.08,0,0,Canceled,2016-10-02
+Resort Hotel,0,130,2017,June,23,9,2,6,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,241.0,,0,Transient,111.73,0,1,Check-Out,2017-06-17
+City Hotel,0,4,2016,May,21,15,2,2,1,0.0,0,BB,USA,Corporate,Corporate,0,0,0,A,A,0,No Deposit,150.0,,0,Transient-Party,98.32,0,0,Check-Out,2016-05-19
+Resort Hotel,0,132,2015,August,33,13,2,5,2,0.0,0,BB,GBR,Offline TA/TO,TA/TO,0,0,0,D,D,0,No Deposit,243.0,,0,Contract,110.7,0,0,Check-Out,2015-08-20
+City Hotel,1,113,2016,September,38,14,0,3,2,0.0,0,BB,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,129.6,0,0,Canceled,2016-05-25
+City Hotel,1,97,2015,October,41,5,1,3,1,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,29.0,,0,Transient,140.0,0,0,Canceled,2015-07-03
+City Hotel,0,5,2015,October,43,21,0,1,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,3.0,,0,Transient-Party,0.0,0,0,Check-Out,2015-10-22
+Resort Hotel,0,241,2015,September,39,20,2,4,2,0.0,0,BB,PRT,Direct,Corporate,0,0,0,A,H,0,No Deposit,,246.0,0,Transient,74.0,0,0,Check-Out,2015-09-26
+City Hotel,1,71,2016,June,25,14,0,3,1,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,Non Refund,236.0,,0,Transient,120.0,0,0,Canceled,2016-04-27
+Resort Hotel,0,8,2015,September,39,25,0,2,2,0.0,0,HB,ESP,Online TA,TA/TO,0,0,0,E,E,1,No Deposit,240.0,,0,Transient,136.5,0,1,Check-Out,2015-09-27
+Resort Hotel,0,308,2016,August,33,9,2,5,2,1.0,0,HB,GBR,Offline TA/TO,TA/TO,0,0,0,E,F,2,No Deposit,143.0,,0,Contract,169.36,0,0,Check-Out,2016-08-16
+Resort Hotel,0,1,2017,January,2,12,0,1,1,0.0,0,BB,PRT,Corporate,Corporate,1,0,1,A,A,1,No Deposit,,272.0,0,Transient-Party,35.0,0,0,Check-Out,2017-01-13
+City Hotel,0,10,2017,August,35,27,2,0,2,0.0,0,SC,DEU,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,119.5,0,2,Check-Out,2017-08-29
+City Hotel,1,28,2017,March,9,2,0,3,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,,,0,Transient,95.0,0,0,Canceled,2017-02-02
+City Hotel,0,275,2016,December,53,28,0,4,2,0.0,0,BB,AUT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,82.45,0,2,Check-Out,2017-01-01
+Resort Hotel,0,47,2015,July,30,25,2,4,2,0.0,0,BB,ESP,Direct,Direct,0,0,0,A,B,0,No Deposit,250.0,,0,Transient,115.0,0,1,Check-Out,2015-07-31
+City Hotel,1,68,2017,August,35,31,0,2,2,0.0,0,SC,USA,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,9.0,,0,Transient,129.0,0,1,Canceled,2017-06-27
+Resort Hotel,0,25,2016,December,51,16,0,2,2,0.0,0,BB,ESP,Online TA,TA/TO,0,0,0,A,D,0,No Deposit,240.0,,0,Transient,54.0,1,2,Check-Out,2016-12-18
+Resort Hotel,0,1,2015,July,27,4,1,1,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,114.5,0,0,Check-Out,2015-07-06
+Resort Hotel,0,11,2017,January,4,28,0,0,2,0.0,0,BB,PRT,Offline TA/TO,TA/TO,0,0,0,A,E,1,No Deposit,8.0,,0,Transient,0.0,0,0,Check-Out,2017-01-28
+Resort Hotel,0,30,2017,February,7,17,0,2,1,0.0,0,BB,GBR,Direct,Direct,0,0,0,A,A,0,No Deposit,250.0,,0,Transient-Party,40.5,0,0,Check-Out,2017-02-19
+City Hotel,1,118,2017,August,34,26,0,1,2,2.0,0,BB,DEU,Online TA,TA/TO,0,0,0,F,F,0,No Deposit,9.0,,0,Transient,235.0,0,0,Canceled,2017-06-30
+Resort Hotel,1,123,2017,July,28,14,2,5,2,0.0,0,HB,PRT,Offline TA/TO,TA/TO,0,0,0,A,A,0,No Deposit,171.0,,0,Transient,151.0,0,0,Canceled,2017-03-23
+City Hotel,0,74,2016,December,53,26,1,2,2,0.0,0,BB,BGR,Online TA,TA/TO,0,0,0,D,D,0,No Deposit,9.0,,0,Transient,102.6,0,1,Check-Out,2016-12-29
+Resort Hotel,0,167,2016,June,27,28,2,8,2,1.0,0,BB,IRL,Online TA,TA/TO,0,0,0,E,E,2,No Deposit,241.0,,0,Transient,81.08,0,2,Check-Out,2016-07-08
+City Hotel,0,18,2017,April,17,23,2,0,2,0.0,0,SC,GBR,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,8.0,,0,Transient,115.0,0,1,Check-Out,2017-04-25
+Resort Hotel,0,52,2016,May,20,12,0,2,2,0.0,0,BB,PRT,Corporate,Corporate,0,0,0,A,F,0,No Deposit,,,0,Transient,50.0,0,1,Check-Out,2016-05-14
+Resort Hotel,0,5,2017,August,32,12,0,1,2,2.0,0,BB,ESP,Online TA,TA/TO,0,0,0,C,C,0,No Deposit,240.0,,0,Transient,260.0,0,3,Check-Out,2017-08-13
+Resort Hotel,1,172,2015,November,45,7,2,6,2,0.0,0,BB,PRT,Online TA,TA/TO,0,0,0,A,A,0,No Deposit,240.0,,0,Transient,36.0,0,1,Canceled,2015-10-01
+Resort Hotel,0,7,2015,October,44,29,0,1,1,0.0,0,BB,PRT,Corporate,Corporate,1,0,1,A,A,0,No Deposit,,274.0,0,Transient,48.0,0,0,Check-Out,2015-10-30
+Resort Hotel,0,234,2016,December,50,7,0,4,2,0.0,0,BB,GBR,Direct,Direct,0,0,0,D,D,0,No Deposit,250.0,,0,Transient,48.12,1,0,Check-Out,2016-12-11
+City Hotel,1,608,2017,March,10,9,0,2,2,0.0,0,BB,PRT,Groups,TA/TO,0,0,0,A,A,0,Non Refund,1.0,,0,Transient,62.0,0,0,Canceled,2015-10-21

@@ -22,9 +22,7 @@ _dummy = hasher.hash("dummy")
 
 
 def unauthorized():
-    return HTTPException(
-        401, "Требуется авторизация", headers={"WWW-Authenticate": "Bearer"}
-    )
+    return HTTPException(401, "Требуется авторизация", headers={"WWW-Authenticate": "Bearer"})
 
 
 def current_user(
@@ -43,7 +41,7 @@ def current_user(
         if not 0 < uid <= 2147483647:
             raise ValueError
     except (jwt.InvalidTokenError, ValueError, TypeError):
-        raise unauthorized()
+        raise unauthorized() from None
     user = db.get(User, uid)
     if not user or not user.is_active:
         raise unauthorized()
@@ -77,9 +75,7 @@ def register(data: Credentials, db: DB):
 def login(data: Credentials, db: DB) -> Token:
     user = db.scalar(select(User).where(User.username == data.username.lower()))
     try:
-        hasher.verify(
-            user.password_hash if user else _dummy, data.password.get_secret_value()
-        )
+        hasher.verify(user.password_hash if user else _dummy, data.password.get_secret_value())
     except VerifyMismatchError:
         raise unauthorized() from None
     if not user or not user.is_active:
@@ -97,8 +93,6 @@ def login(data: Credentials, db: DB) -> Token:
     return Token(access_token=token)
 
 
-@router.get(
-    "/me", response_model=Profile, responses={401: {"description": "Нужен JWT"}}
-)
+@router.get("/me", response_model=Profile, responses={401: {"description": "Нужен JWT"}})
 def me(user: CurrentUser):
     return user
