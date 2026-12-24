@@ -185,9 +185,15 @@ curl -O https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/
 
 ## Структура репозитория
 
-```bash
-TO DO
-```
+| Путь | Назначение |
+|:---|:---|
+| `app/` | FastAPI, схемы запросов и ответов, авторизация, работа с БД |
+| `app/ml/`, `app/services/` | Подготовка признаков, обучение и прогнозирование |
+| `artifacts/` | Обученная модель и её метаданные |
+| `migrations/` | Миграции Alembic |
+| `tests/` | Тесты API и модели, выборка для проверки прогнозов |
+| `Dockerfile`, `compose.yaml` | Сборка приложения, запуск API и PostgreSQL |
+| `docs/`, `eda/` | Документация и анализ данных |
 
 <details>
 <summary><b>Соглашения об именах</b></summary>
@@ -205,9 +211,135 @@ TO DO
 
 ## Запуск
 
+### Docker Compose
+
+Понадобятся Docker с Compose v2 и свободный порт 8000. Выполняйте команды
+из корня репозитория на машине с Docker. Модель уже включена в репозиторий.
+
+Перед первым запуском скопируйте `.env.example` в `.env` и заполните
+`JWT_SECRET`, `POSTGRES_PASSWORD` и `APP_DB_PASSWORD` тремя разными случайными
+значениями. Для JWT нужен ключ длиной не менее 32 символов. Если вы уже запускали
+предыдущую версию с PostgreSQL, сохраните прежние значения и добавьте
+`APP_DB_PASSWORD` в существующий файл.
+
+Вместо ручного копирования можно создать `.env` с помощью Python 3.
+Команда не перезапишет существующий файл. Не отправляйте его в Git или в чат.
+
 ```bash
-TO DO
+python3 - <<'PY'
+import os
+import secrets
+from pathlib import Path
+
+os.umask(0o077)
+template = Path(".env.example").read_text(encoding="utf-8")
+with open(".env", "x", encoding="utf-8") as out:
+    for line in template.splitlines():
+        if line in {"JWT_SECRET=", "POSTGRES_PASSWORD=", "APP_DB_PASSWORD="}:
+            line += secrets.token_hex(32)
+        print(line, file=out)
+PY
 ```
+
+Запустите сервис из корня репозитория.
+
+```bash
+docker compose up -d --build --wait
+docker compose ps -a
+curl -fsS http://127.0.0.1:8000/health
+curl -fsS http://127.0.0.1:8000/info
+```
+
+У `db` и `api` ожидается статус `healthy`. Контейнер `migrate` применяет
+миграции Alembic к PostgreSQL 17 и завершает работу со статусом `Exited (0)`.
+API запускается от непривилегированного пользователя и подключается к базе
+под ролью `cancel_api`. Ей разрешены чтение и добавление пользователей,
+чтение, добавление и удаление прогнозов. Пароль администратора в API не передаётся.
+
+Готовый сервис отвечает на `GET /health` кодом `200`
+и JSON `{"status":"ok","database":true,"model":true}`. При недоступности
+базы или отсутствии загруженной модели работающий API возвращает `503`.
+Если сам процесс не запускается, проверьте `docker compose logs --tail 50 migrate api`.
+Загружайте только доверенные файлы модели.
+
+Откройте [Swagger UI](http://127.0.0.1:8000/docs) на машине с Docker.
+Сервис слушает только локальный порт. Для доступа через SSH выполните
+`ssh -N -L 8000:127.0.0.1:8000 пользователь@сервер` и оставьте сеанс открытым.
+Если порт занят, измените `API_PORT` и соответствующий порт в командах.
+В Swagger выполните `POST /auth/register` и `POST /auth/login`.
+Вставьте значение `access_token` без префикса в **Authorize**.
+
+### Пример прогноза через curl
+
+Выполните весь блок в Bash из корня проекта. Понадобятся curl и Python 3.
+Пример создаёт нового тестового пользователя, отправляет [бронь](examples/booking.json),
+проверяет историю и удаляет только что созданный прогноз. Учётная запись остаётся
+в базе. Пароль и токен передаются через стандартный ввод и не печатаются.
+
+```bash
+(
+  set -euo pipefail
+  base=http://127.0.0.1:8000
+  credentials=$(python3 -c 'import json,secrets; print(json.dumps({
+      "username": "demo_" + secrets.token_hex(6), "password": secrets.token_hex(16)
+  }))')
+
+  # Регистрация и получение токена
+  printf '%s' "$credentials" | curl -fsS "$base/auth/register" \
+    -H 'Content-Type: application/json' --data-binary @-
+  echo
+  token=$(printf '%s' "$credentials" | curl -fsS "$base/auth/login" \
+    -H 'Content-Type: application/json' --data-binary @- |
+    python3 -c 'import json,sys; print(json.load(sys.stdin)["access_token"])')
+
+  # Все следующие запросы используют заголовок Authorization
+  api_request() {
+    printf 'Authorization: Bearer %s\n' "$token" | curl -fsS -H @- "$@"
+  }
+  api_request "$base/auth/me"
+  echo
+  result=$(api_request "$base/forward" -H 'Content-Type: application/json' \
+    --data-binary @examples/booking.json)
+  printf '%s\n' "$result" | python3 -m json.tool
+  id=$(printf '%s' "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+
+  api_request "$base/history?limit=5&offset=0" | python3 -m json.tool
+  api_request -X DELETE "$base/history/$id" -w 'HTTP %{http_code}\n'
+  api_request "$base/history"
+  echo
+)
+```
+
+При регистрации ожидается `201`, при входе и прогнозе — `200`. Ответ на
+`POST /forward` содержит вероятность отмены `cancel_probability`, категорию
+`risk_level`, версию модели и номер записи. Для фильтрации истории доступны
+`risk_level` и `model_version`. После удаления ожидаются `204` и пустая история.
+
+| Код | Когда возвращается |
+|---|---|
+| `401` | Нет действующего JWT или вход отклонён, в том числе для отключённой учётной записи |
+| `403` | JWT действителен, но после его выдачи учётную запись отключили |
+| `404` | Запись отсутствует или принадлежит другому пользователю |
+| `409` | Логин уже занят |
+| `422` | Некорректная бронь, лишние поля или неверные параметры запроса |
+| `503` | Проверка готовности не прошла |
+
+### Тесты и остановка
+
+Тестовый контейнер использует отдельную временную SQLite и запускается без сети.
+При первом запуске сборка образа требует доступа к интернету.
+
+```bash
+docker compose run --build --rm tests
+docker compose logs --tail 50 api
+docker compose down
+```
+
+Команда `docker compose down` сохраняет данные в томе `postgres_data`.
+Сохраните `.env` для следующих запусков. Изменение `POSTGRES_PASSWORD`
+в файле не меняет пароль в уже созданной БД. Порт PostgreSQL доступен
+только внутри сети Compose. Значение `DATABASE_URL` из шаблона предназначено
+для запуска Python с SQLite вне Compose.
 
 ---
 
